@@ -2,7 +2,9 @@ using DevExpress.XtraBars;
 using DevExpress.XtraBars.Docking2010;
 using DevExpress.XtraBars.Docking2010.Views.Tabbed;
 using DevExpress.XtraBars.Ribbon;
+using KuruTemizleme.UI.Formlar.Siparisler;
 using KuruTemizleme.UI.Formlar.Tanimlar;
+using KuruTemizleme.UI.Formlar.YapayZeka;
 using KuruTemizleme.UI.Uygulama;
 using KuruTemizleme.UI.Yardimcilar;
 
@@ -44,13 +46,17 @@ public class AnaForm : RibbonForm
         var anaSayfa = new RibbonPage("Ana Sayfa");
         _ribbon.Pages.Add(anaSayfa);
 
+        var islemler = Grup(anaSayfa, "İşlemler");
+        Dugme(islemler, "Yeni Sipariş", "AddNewDataSource", YeniSiparis);
+        Dugme(islemler, "Siparişler", "ListBullets", () => Ac<SiparisListeFormu>());
 
         var tanimlar = Grup(anaSayfa, "Tanımlar");
         Dugme(tanimlar, "Müşteriler", "Customer", () => Ac<MusteriListeFormu>());
         Dugme(tanimlar, "Hizmetler / Fiyatlar", "Price", () => Ac<HizmetListeFormu>());
         Dugme(tanimlar, "Personel", "Employee", () => Ac<PersonelListeFormu>());
 
-
+        var yapayZeka = Grup(anaSayfa, "Yapay Zekâ");
+        Dugme(yapayZeka, "Akıllı Asistan", "BOBusinessObject", () => Ac<YapayZekaFormu>());
 
         // --- Görünüm sekmesi ---
         var gorunum = new RibbonPage("Görünüm");
@@ -106,5 +112,21 @@ public class AnaForm : RibbonForm
         var form = new TForm { MdiParent = this };
         form.Show();
         return form;
+    }
+
+    private void YeniSiparis()
+    {
+        using var form = new SiparisDuzenleFormu(null);
+        if (form.ShowDialog(this) == DialogResult.OK)
+            SiparislerDegisti();
+    }
+
+    /// <summary>Sipariş eklendi/değişti: açık olan liste ve pano yenilensin.</summary>
+    public void SiparislerDegisti()
+    {
+        foreach (Form f in MdiChildren)
+        {
+            if (f is SiparisListeFormu liste) liste.Yenile();
+        }
     }
 }
