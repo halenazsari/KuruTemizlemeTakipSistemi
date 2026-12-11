@@ -2,6 +2,7 @@ using DevExpress.XtraBars;
 using DevExpress.XtraBars.Docking2010;
 using DevExpress.XtraBars.Docking2010.Views.Tabbed;
 using DevExpress.XtraBars.Ribbon;
+using KuruTemizleme.UI.Formlar.Raporlar;
 using KuruTemizleme.UI.Formlar.Siparisler;
 using KuruTemizleme.UI.Formlar.Tanimlar;
 using KuruTemizleme.UI.Formlar.YapayZeka;
@@ -47,6 +48,7 @@ public class AnaForm : RibbonForm
         _ribbon.Pages.Add(anaSayfa);
 
         var islemler = Grup(anaSayfa, "İşlemler");
+        Dugme(islemler, "Pano", "Dashboard", () => Ac<PanoFormu>());
         Dugme(islemler, "Yeni Sipariş", "AddNewDataSource", YeniSiparis);
         Dugme(islemler, "Siparişler", "ListBullets", () => Ac<SiparisListeFormu>());
 
@@ -54,6 +56,9 @@ public class AnaForm : RibbonForm
         Dugme(tanimlar, "Müşteriler", "Customer", () => Ac<MusteriListeFormu>());
         Dugme(tanimlar, "Hizmetler / Fiyatlar", "Price", () => Ac<HizmetListeFormu>());
         Dugme(tanimlar, "Personel", "Employee", () => Ac<PersonelListeFormu>());
+
+        var raporlar = Grup(anaSayfa, "Raporlar");
+        Dugme(raporlar, "Raporlar", "BOReport", () => Ac<RaporFormu>());
 
         var yapayZeka = Grup(anaSayfa, "Yapay Zekâ");
         Dugme(yapayZeka, "Akıllı Asistan", "BOBusinessObject", () => Ac<YapayZekaFormu>());
@@ -77,6 +82,7 @@ public class AnaForm : RibbonForm
     protected override async void OnShown(EventArgs e)
     {
         base.OnShown(e);
+        Ac<PanoFormu>();
 
         bool hazir = await Servisler.YapayZeka.HazirMiAsync();
         _yapayZekaDurumu.Caption = hazir
@@ -127,6 +133,7 @@ public class AnaForm : RibbonForm
         foreach (Form f in MdiChildren)
         {
             if (f is SiparisListeFormu liste) liste.Yenile();
+            if (f is PanoFormu pano) pano.Yenile();
         }
     }
 }
