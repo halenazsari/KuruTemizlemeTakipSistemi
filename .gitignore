@@ -1,0 +1,26 @@
+# Visual Studio / .NET derleme çıktıları
+[Bb]in/
+[Oo]bj/
+.vs/
+*.user
+*.suo
+*.userprefs
+*.cache
+TestResults/
+packages/
+*.nupkg
+.idea/
+.vscode/
+
+# Yerel ayar dosyası (bağlantı dizesi ve kişisel ayarlar repoya yüklenmez)
+appsettings.json
+appsettings.*.json
+!appsettings.example.json
+
+# SQLite veritabanı dosyaları
+*.db
+*.db-shm
+*.db-wal
+
+# Dışa aktarılan raporlar
+Exports/
