@@ -88,14 +88,14 @@ public class SiparisServisi : ServisBase<Siparis>
              .Kontrol(kayit.IndirimTutari >= 0, "İndirim tutarı negatif olamaz.")
              .Kontrol(kayit.IndirimTutari <= kayit.AraToplam, "İndirim, ara toplamdan büyük olamaz.")
              .Uzunluk(kayit.Aciklama, "Açıklama", 500)
-             .Uzunluk(kayit.IndirimAciklamasi, "İndirim açıklaması", 200);
+             .Uzunluk(kayit.IndirimAciklamasi, "İndirim açıklaması", 100);
 
         int sira = 1;
         foreach (SiparisKalemi kalem in kayit.Kalemler)
         {
             string ad = $"{sira}. ürün";
             sonuc.Kontrol(kalem.HizmetTuruId > 0, $"{ad}: hizmet seçilmelidir.")
-                 .Zorunlu(kalem.UrunAdi, $"{ad}: ürün adı", 100)
+                 .Zorunlu(kalem.UrunAdi, $"{ad}: ürün adı", 60)
                  .Kontrol(kalem.Adet is >= 1 and <= 999, $"{ad}: adet 1-999 arasında olmalıdır.")
                  .Kontrol(kalem.BirimFiyat >= 0, $"{ad}: birim fiyat negatif olamaz.")
                  .Uzunluk(kalem.Renk, $"{ad}: renk", 30)

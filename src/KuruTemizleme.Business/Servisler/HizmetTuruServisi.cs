@@ -17,7 +17,7 @@ public class HizmetTuruServisi : ServisBase<HizmetTuru>
 
     protected override void Dogrula(HizmetTuru kayit, DogrulamaSonucu sonuc, IUnitOfWork uow)
     {
-        sonuc.Zorunlu(kayit.Ad, "Hizmet adı", 100)
+        sonuc.Zorunlu(kayit.Ad, "Hizmet adı", 80)
              .Kontrol(kayit.BirimFiyat > 0, "Birim fiyat sıfırdan büyük olmalıdır.")
              .Kontrol(kayit.BirimFiyat <= 100_000, "Birim fiyat 100.000 ₺'yi geçemez.")
              .Kontrol(kayit.TahminiSureGun is >= 0 and <= 30, "Tahmini süre 0-30 gün arasında olmalıdır.");

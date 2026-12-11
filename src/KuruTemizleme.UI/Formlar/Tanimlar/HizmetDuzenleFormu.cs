@@ -18,7 +18,7 @@ public class HizmetDuzenleFormu : DuzenlemeFormu<HizmetTuru>
 
     protected override void AlanlariOlustur()
     {
-        _ad = MetinAlani("Hizmet adı *", 100);
+        _ad = MetinAlani("Hizmet adı *", 80);
         _kategori = EnumAlani<HizmetKategorisi>("Kategori");
         _fiyat = SayiAlani("Birim fiyat (₺) *", 0, 100_000, ondalikli: true);
         _sure = SayiAlani("Tahmini süre (gün)", 0, 30, ondalikli: false);
