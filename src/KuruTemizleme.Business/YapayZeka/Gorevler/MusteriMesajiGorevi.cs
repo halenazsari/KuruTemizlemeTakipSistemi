@@ -1,3 +1,4 @@
+using System.ComponentModel.DataAnnotations;
 using System.Globalization;
 using KuruTemizleme.Entities;
 
@@ -5,10 +6,10 @@ namespace KuruTemizleme.Business.YapayZeka.Gorevler;
 
 public enum MusteriMesajTuru
 {
-    SiparisHazir,
-    GecikmeOzru,
-    OdemeHatirlatma,
-    TesekkurMesaji
+    [Display(Name = "Sipariş hazır")] SiparisHazir,
+    [Display(Name = "Gecikme özrü")] GecikmeOzru,
+    [Display(Name = "Ödeme hatırlatma")] OdemeHatirlatma,
+    [Display(Name = "Teşekkür")] TesekkurMesaji
 }
 
 /// <summary>Seçilen sipariş için müşteriye gönderilecek SMS/WhatsApp metni hazırlar.</summary>
