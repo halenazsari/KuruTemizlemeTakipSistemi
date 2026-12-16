@@ -102,7 +102,7 @@ Bu testler geçici bir SQLite dosyası ve sahte bir yapay zekâ asistanı kullan
 İş kurallarını, tanım ekranlarının kurallarını ve bir siparişin alınmasından teslimine kadar uçtan uca senaryoları kapsar.
 
 Ekran testleri (`KuruTemizleme.UI.Tests`) formları gerçekten açar, bu yüzden yalnızca Windows'ta çalışır.
-Visual Studio'da **Test → Test Gezgini → Tümünü Çalıştır** ile çalıştırılır. Bu testler:
+Visual Studio'da **Test → Test Gezgini → Tümünü Çalıştır** ile çalıştırılır. DevExpress deneme sürümü kullanılıyorsa ilk çalıştırmada bir bilgi penceresi açılır; sağ üstteki × ile kapatılınca testler devam eder. Bu testler:
 - Ana pencerenin ve tüm menü ikonlarının yüklendiğini,
 - Panodaki kartların, grafiklerin ve tablonun dolduğunu,
 - Liste ve rapor ekranlarının veritabanındaki kayıtları gösterdiğini,

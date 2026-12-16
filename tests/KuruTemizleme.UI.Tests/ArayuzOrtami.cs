@@ -87,8 +87,10 @@ public static class ArayuzOrtami
         });
         thread.SetApartmentState(ApartmentState.STA);
         thread.Start();
-        if (!thread.Join(TimeSpan.FromMinutes(2)))
-            throw new TimeoutException("Arayüz testi 2 dakikada bitmedi (açık kalan bir pencere olabilir).");
+        // DevExpress deneme sürümü ilk açılışta bir bilgi penceresi gösterir; kullanıcının kapatmasına süre tanınır.
+        if (!thread.Join(TimeSpan.FromMinutes(5)))
+            throw new TimeoutException(
+                "Arayüz testi 5 dakikada bitmedi. DevExpress deneme sürümü penceresi açık kalmış olabilir; kapatıp testi tekrar çalıştırın.");
         if (hata != null)
             System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(hata).Throw();
     }

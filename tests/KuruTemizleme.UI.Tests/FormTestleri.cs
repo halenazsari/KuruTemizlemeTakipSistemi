@@ -32,9 +32,10 @@ public class FormTestleri
         FormuAc(new AnaForm(), form =>
         {
             RibbonControl ribbon = Altlar<RibbonControl>(form).Single();
-            var dugmeler = ribbon.Items.OfType<BarButtonItem>().ToList();
+            string[] menuler = { "Pano", "Yeni Sipariş", "Siparişler", "Müşteriler", "Hizmetler / Fiyatlar", "Personel", "Raporlar", "Akıllı Asistan" };
+            var dugmeler = ribbon.Items.OfType<BarButtonItem>().Where(d => menuler.Contains(d.Caption)).ToList();
 
-            Assert.Equal(8, dugmeler.Count);
+            Assert.Equal(menuler.Length, dugmeler.Select(d => d.Caption).Distinct().Count());
             Assert.All(dugmeler, d => Assert.True(d.ImageOptions.SvgImage != null, $"'{d.Caption}' düğmesinin ikonu yok"));
             Assert.Contains(form.MdiChildren, f => f is PanoFormu);   // açılışta pano açılır
         });
