@@ -48,20 +48,20 @@ public class AnaForm : RibbonForm
         _ribbon.Pages.Add(anaSayfa);
 
         var islemler = Grup(anaSayfa, "İşlemler");
-        Dugme(islemler, "Pano", "Dashboard", () => Ac<PanoFormu>());
-        Dugme(islemler, "Yeni Sipariş", "AddNewDataSource", YeniSiparis);
-        Dugme(islemler, "Siparişler", "ListBullets", () => Ac<SiparisListeFormu>());
+        Dugme(islemler, "Pano", "chart/chart.svg", () => Ac<PanoFormu>());
+        Dugme(islemler, "Yeni Sipariş", "outlook inspired/neworder.svg", YeniSiparis);
+        Dugme(islemler, "Siparişler", "format/listbullets.svg", () => Ac<SiparisListeFormu>());
 
         var tanimlar = Grup(anaSayfa, "Tanımlar");
-        Dugme(tanimlar, "Müşteriler", "Customer", () => Ac<MusteriListeFormu>());
-        Dugme(tanimlar, "Hizmetler / Fiyatlar", "Price", () => Ac<HizmetListeFormu>());
-        Dugme(tanimlar, "Personel", "Employee", () => Ac<PersonelListeFormu>());
+        Dugme(tanimlar, "Müşteriler", "business objects/bo_customer.svg", () => Ac<MusteriListeFormu>());
+        Dugme(tanimlar, "Hizmetler / Fiyatlar", "business objects/bo_product.svg", () => Ac<HizmetListeFormu>());
+        Dugme(tanimlar, "Personel", "business objects/bo_employee.svg", () => Ac<PersonelListeFormu>());
 
         var raporlar = Grup(anaSayfa, "Raporlar");
-        Dugme(raporlar, "Raporlar", "BOReport", () => Ac<RaporFormu>());
+        Dugme(raporlar, "Raporlar", "business objects/bo_report.svg", () => Ac<RaporFormu>());
 
         var yapayZeka = Grup(anaSayfa, "Yapay Zekâ");
-        Dugme(yapayZeka, "Akıllı Asistan", "BOBusinessObject", () => Ac<YapayZekaFormu>());
+        Dugme(yapayZeka, "Akıllı Asistan", "miscellaneous/ai.svg", () => Ac<YapayZekaFormu>());
 
         // --- Görünüm sekmesi ---
         var gorunum = new RibbonPage("Görünüm");
@@ -100,7 +100,7 @@ public class AnaForm : RibbonForm
     private void Dugme(RibbonPageGroup grup, string baslik, string ikon, Action islem)
     {
         var dugme = new BarButtonItem(_ribbon.Manager, baslik) { RibbonStyle = RibbonItemStyles.Large };
-        dugme.ImageOptions.ImageUri.Uri = ikon;
+        dugme.ImageOptions.SvgImage = Ikonlar.Svg(ikon);
         dugme.ItemClick += (_, _) => islem();
         grup.ItemLinks.Add(dugme);
     }

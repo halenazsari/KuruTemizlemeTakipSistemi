@@ -149,7 +149,7 @@ public class SiparisDuzenleFormu : XtraForm
 
         Dugme("Ürün Ekle", "Add", UrunEkle);
         Dugme("Seçili Ürünü Sil", "Delete", UrunSil);
-        var yz = Dugme("Leke Tavsiyesi (Yapay Zekâ)", "Lightbulb", LekeTavsiyesi);
+        var yz = Dugme("Leke Tavsiyesi (Yapay Zekâ)", "Wizard", LekeTavsiyesi);
         yz.Enabled = true;      // salt okunur siparişte de tavsiye alınabilir
 
         IzgaraAyarla();

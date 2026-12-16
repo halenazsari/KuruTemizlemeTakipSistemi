@@ -15,7 +15,8 @@ namespace KuruTemizleme.UI.Formlar.Raporlar;
 /// </summary>
 public class PanoFormu : XtraForm
 {
-    private readonly FlowLayoutPanel _kartlar = new() { Dock = DockStyle.Fill, Padding = new Padding(6) };
+    // Kartlar tek satırda durur; pencere darsa yatay kaydırma çubuğu çıkar (alt satıra taşıp gizlenmez).
+    private readonly FlowLayoutPanel _kartlar = new() { Dock = DockStyle.Fill, WrapContents = false, AutoScroll = true };
     private readonly DevExpress.XtraCharts.ChartControl _tahsilatGrafigi = Grafikler.Olustur("Son 30 Günün Tahsilatı");
     private readonly DevExpress.XtraCharts.ChartControl _durumGrafigi = Grafikler.Olustur("Sipariş Durumları");
     private readonly GridControl _grid = new() { Dock = DockStyle.Fill };
@@ -30,7 +31,9 @@ public class PanoFormu : XtraForm
         var tablo = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 2, RowCount = 3 };
         tablo.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 62));
         tablo.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 38));
-        tablo.RowStyles.Add(new RowStyle(SizeType.Absolute, 112));
+        // Sabit piksel değerleri ekran ölçeğine (DPI) göre büyütülür; %150-200 ölçekte kartlar kesilmez.
+        _kartlar.Padding = new Padding(LogicalToDeviceUnits(6));
+        tablo.RowStyles.Add(new RowStyle(SizeType.Absolute, LogicalToDeviceUnits(132)));
         tablo.RowStyles.Add(new RowStyle(SizeType.Percent, 55));
         tablo.RowStyles.Add(new RowStyle(SizeType.Percent, 45));
 
@@ -120,20 +123,20 @@ public class PanoFormu : XtraForm
         _kartlar.ResumeLayout();
     }
 
-    private static Control Kart(string baslik, string deger, Color renk)
+    private Control Kart(string baslik, string deger, Color renk)
     {
-        var panel = new PanelControl { Size = new Size(150, 90), Margin = new Padding(5) };
+        var panel = new PanelControl { Size = LogicalToDeviceUnits(new Size(150, 90)), Margin = new Padding(LogicalToDeviceUnits(5)) };
         panel.Appearance.BackColor = renk;
         panel.Appearance.Options.UseBackColor = true;
         panel.LookAndFeel.UseDefaultLookAndFeel = false;
         panel.LookAndFeel.Style = DevExpress.LookAndFeel.LookAndFeelStyle.Flat;
         panel.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
 
-        var degerEtiketi = new LabelControl { Text = deger, Location = new Point(12, 14) };
+        var degerEtiketi = new LabelControl { Text = deger, Location = new Point(LogicalToDeviceUnits(12), LogicalToDeviceUnits(14)) };
         degerEtiketi.Appearance.Font = new Font("Segoe UI", 20, FontStyle.Bold);
         degerEtiketi.Appearance.ForeColor = Color.White;
 
-        var baslikEtiketi = new LabelControl { Text = baslik, Location = new Point(12, 60) };
+        var baslikEtiketi = new LabelControl { Text = baslik, Location = new Point(LogicalToDeviceUnits(12), LogicalToDeviceUnits(60)) };
         baslikEtiketi.Appearance.Font = new Font("Segoe UI", 9.5f);
         baslikEtiketi.Appearance.ForeColor = Color.White;
 
