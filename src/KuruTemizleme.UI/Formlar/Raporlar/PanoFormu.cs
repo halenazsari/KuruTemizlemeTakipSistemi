@@ -25,6 +25,9 @@ public class PanoFormu : XtraForm
     public PanoFormu()
     {
         Text = "Pano";
+        // Küçük ekranda grafikler ve tablo ezilmesin: pencere bu boyuttan küçükse kaydırma çubuğu çıkar.
+        AutoScroll = true;
+        AutoScrollMinSize = LogicalToDeviceUnits(new Size(760, 720));
         _gorunum = new GridView(_grid);
         _grid.MainView = _gorunum;
 

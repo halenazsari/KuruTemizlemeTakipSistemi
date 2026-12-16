@@ -85,6 +85,7 @@ public class AnaForm : RibbonForm
         Ac<PanoFormu>();
 
         bool hazir = await Servisler.YapayZeka.HazirMiAsync();
+        if (IsDisposed) return;   // kontrol sürerken pencere kapatıldıysa
         _yapayZekaDurumu.Caption = hazir
             ? $"Yapay zekâ: hazır ({Servisler.YapayZeka.AsistanAdi})"
             : $"Yapay zekâ: kapalı - Ollama çalışmıyor veya '{Servisler.Ayarlar.YapayZeka.Model}' modeli yüklü değil";
