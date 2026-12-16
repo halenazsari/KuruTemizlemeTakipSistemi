@@ -52,6 +52,7 @@ KuruTemizleme.sln
 
 Her katman yalnızca bir alttakini tanır: UI → Business → DataAccess → Entities.
 Ayrıntılı sınıf yapısı ve ER diyagramı: [docs/RAPOR_TASLAGI.md](docs/RAPOR_TASLAGI.md).
+Arayüzün DevExpress bileşenleriyle adım adım nasıl yapıldığı: [docs/ARAYUZ_DEVEXPRESS.md](docs/ARAYUZ_DEVEXPRESS.md).
 
 ## Kurulum ve çalıştırma
 

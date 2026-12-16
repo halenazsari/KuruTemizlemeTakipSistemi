@@ -40,6 +40,8 @@ Uygulamada yerel çalışan bir yapay zekâ asistanı da bulunur. Asistan üç i
 | xUnit | Birim testleri (60 test) ve ekran testleri (12 test) |
 | Git / GitHub | Sürüm kontrolü |
 
+Arayüzün hangi DevExpress bileşenleriyle, nasıl kurulduğu adım adım [ARAYUZ_DEVEXPRESS.md](ARAYUZ_DEVEXPRESS.md) belgesinde anlatılmıştır.
+
 ## 4. Veritabanı Tasarımı
 
 ### ER Diyagramı
