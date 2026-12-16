@@ -10,14 +10,21 @@ public static class Mesaj
 {
     private const string Baslik = "Kuru Temizleme Takip";
 
+    /// <summary>
+    /// Mesaj kutusunu gösteren fonksiyon. Arayüz testlerinde ekranda pencere açılıp
+    /// testi kilitlemesin diye test projesi bunu kendi kaydedicisiyle değiştirir.
+    /// </summary>
+    internal static Func<IWin32Window?, string, MessageBoxButtons, MessageBoxIcon, DialogResult> Goster { get; set; } =
+        (sahip, metin, dugmeler, ikon) => XtraMessageBox.Show(sahip, metin, Baslik, dugmeler, ikon);
+
     public static void Bilgi(IWin32Window? sahip, string metin) =>
-        XtraMessageBox.Show(sahip, metin, Baslik, MessageBoxButtons.OK, MessageBoxIcon.Information);
+        Goster(sahip, metin, MessageBoxButtons.OK, MessageBoxIcon.Information);
 
     public static void Uyari(IWin32Window? sahip, string metin) =>
-        XtraMessageBox.Show(sahip, metin, Baslik, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+        Goster(sahip, metin, MessageBoxButtons.OK, MessageBoxIcon.Warning);
 
     public static bool Onay(IWin32Window? sahip, string metin) =>
-        XtraMessageBox.Show(sahip, metin, Baslik, MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes;
+        Goster(sahip, metin, MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes;
 
     /// <summary>
     /// Hata türüne göre uygun mesajı gösterir. Beklenen (iş kuralı, doğrulama, veritabanı,
@@ -31,9 +38,9 @@ public static class Mesaj
                 Uyari(sahip, ex.Message);
                 break;
             default:
-                XtraMessageBox.Show(sahip,
+                Goster(sahip,
                     "Beklenmeyen bir hata oluştu:" + Environment.NewLine + ex.Message,
-                    Baslik, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
                 break;
         }
     }

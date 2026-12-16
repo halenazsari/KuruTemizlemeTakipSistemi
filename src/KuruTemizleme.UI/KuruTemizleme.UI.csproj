@@ -19,6 +19,8 @@
 
   <ItemGroup>
     <Using Include="System.IO" />
+    <!-- Arayüz testleri, mesaj kutularını yakalamak için iç (internal) üyelere erişir. -->
+    <InternalsVisibleTo Include="KuruTemizleme.UI.Tests" />
   </ItemGroup>
 
   <ItemGroup>

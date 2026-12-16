@@ -46,7 +46,8 @@ KuruTemizleme.sln
 │   ├── KuruTemizleme.Business     → Servisler, doğrulama, iş kuralları, indirimler, raporlar, yapay zekâ
 │   └── KuruTemizleme.UI           → DevExpress arayüzü (WinExe)
 └── tests/
-    └── KuruTemizleme.Tests        → xUnit testleri (43 test)
+    ├── KuruTemizleme.Tests        → iş kuralı ve veri testleri (60 test)
+    └── KuruTemizleme.UI.Tests     → ekran testleri (12 test, yalnızca Windows)
 ```
 
 Her katman yalnızca bir alttakini tanır: UI → Business → DataAccess → Entities.
@@ -97,7 +98,18 @@ Daha güçlü bir bilgisayarda `appsettings.json` içindeki `Model` değeri örn
 ```bash
 dotnet test tests/KuruTemizleme.Tests
 ```
-Testler geçici bir SQLite dosyası ve sahte bir yapay zekâ asistanı kullanır. Ollama veya DevExpress kurulu olmadan da çalışır.
+Bu testler geçici bir SQLite dosyası ve sahte bir yapay zekâ asistanı kullanır. Ollama veya DevExpress kurulu olmadan da çalışır.
+İş kurallarını, tanım ekranlarının kurallarını ve bir siparişin alınmasından teslimine kadar uçtan uca senaryoları kapsar.
+
+Ekran testleri (`KuruTemizleme.UI.Tests`) formları gerçekten açar, bu yüzden yalnızca Windows'ta çalışır.
+Visual Studio'da **Test → Test Gezgini → Tümünü Çalıştır** ile çalıştırılır. Bu testler:
+- Ana pencerenin ve tüm menü ikonlarının yüklendiğini,
+- Panodaki kartların, grafiklerin ve tablonun dolduğunu,
+- Liste ve rapor ekranlarının veritabanındaki kayıtları gösterdiğini,
+- Müşteri ve sipariş formlarının doldurulup kaydedilebildiğini, eksik bilgide uyarı verdiğini,
+- Ödeme formundan ödeme alınabildiğini,
+- Yapay zekâ ekranlarının Ollama kapalıyken de hatasız açıldığını,
+- Tabloların Excel ve PDF olarak dışa aktarılabildiğini doğrular.
 
 ## Ekran görüntüleri
 

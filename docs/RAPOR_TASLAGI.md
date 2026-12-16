@@ -37,7 +37,7 @@ Uygulamada yerel çalışan bir yapay zekâ asistanı da bulunur. Asistan üç i
 | SQLite | Kurulum gerektirmeyen, dosya tabanlı ilişkisel veritabanı |
 | Entity Framework Core 10 | ORM. Code First yaklaşımı, Fluent API ile tablo ve ilişki ayarları |
 | Ollama + gemma3:4b | Yerel, ücretsiz büyük dil modeli (yapay zekâ özellikleri) |
-| xUnit | Birim testleri (43 test) |
+| xUnit | Birim testleri (60 test) ve ekran testleri (12 test) |
 | Git / GitHub | Sürüm kontrolü |
 
 ## 4. Veritabanı Tasarımı
