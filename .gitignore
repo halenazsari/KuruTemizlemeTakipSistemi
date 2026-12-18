@@ -24,3 +24,7 @@ appsettings.*.json
 
 # Dışa aktarılan raporlar
 Exports/
+
+# Kurulum dosyası çıktıları (setup .exe GitHub Releases bölümüne yüklenir)
+publish/
+cikti/

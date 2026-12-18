@@ -51,10 +51,14 @@ KuruTemizleme.sln
 ```
 
 Her katman yalnızca bir alttakini tanır: UI → Business → DataAccess → Entities.
-Ayrıntılı sınıf yapısı ve ER diyagramı: [docs/RAPOR_TASLAGI.md](docs/RAPOR_TASLAGI.md).
+**Proje raporu** (UML diyagramları, ER diyagramı, ekranlar, kurulum): [docs/PROJE_RAPORU.md](docs/PROJE_RAPORU.md).
 Arayüzün DevExpress bileşenleriyle adım adım nasıl yapıldığı: [docs/ARAYUZ_DEVEXPRESS.md](docs/ARAYUZ_DEVEXPRESS.md).
 
 ## Kurulum ve çalıştırma
+
+**Hazır kurulum dosyası:** [Releases](https://github.com/halenazsari/KuruTemizlemeTakipSistemi/releases) bölümündeki `KuruTemizleme_Kurulum_x.y.z.exe` dosyası indirilip çalıştırılır; .NET veya DevExpress kurulumu gerekmez. Kurulum dosyasını kaynak koddan oluşturmak için `kurulum\kurulum-olustur.bat` çalıştırılır (Inno Setup 6 gerekir).
+
+Kaynak koddan çalıştırmak için:
 
 ### 1. Gereksinimler
 - Windows 10/11
