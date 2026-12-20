@@ -65,6 +65,14 @@ public class LekeTavsiyesiPaneli : XtraUserControl
         _sor.Click += async (_, _) => await TavsiyeAl();
     }
 
+    protected override void OnLoad(EventArgs e)
+    {
+        base.OnLoad(e);
+        // Küçük ekranda "Öneri" alanı sıfıra inmesin; yer yetmezse panel kaydırılır.
+        AutoScroll = true;
+        AutoScrollMinSize = LogicalToDeviceUnits(new Size(500, 420));
+    }
+
     public void Doldur(string? urun, string? renk, string? leke)
     {
         _urun.Text = urun;
