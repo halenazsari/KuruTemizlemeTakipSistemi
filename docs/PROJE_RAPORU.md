@@ -494,7 +494,7 @@ Panoda sekiz özet kartı (aktif sipariş, teslime hazır, geciken, bugün gelen
 
 #### 3.1.2. Sipariş Listesi
 
-![Sipariş listesi](ekran-goruntuleri/02-siparis-listesi.png)
+![Sipariş listesi](ekran-goruntuleri/02-siparisler.png)
 
 Siparişler tarih aralığı ve duruma göre süzülebilir. Geciken siparişler kırmızı, teslime hazır olanlar yeşil görünür. Satırın solundaki **+** işaretiyle siparişin ürünleri ve ödemeleri alt tablo olarak açılır. Araç çubuğundaki düğmeler: Yeni, Düzenle, Sil, Yenile, Excel, PDF, Yazdır, **Durumu İlerlet**, **Ödeme Al**, **İptal Et**, **Müşteri Mesajı (YZ)**.
 
@@ -506,7 +506,7 @@ Siparişler tarih aralığı ve duruma göre süzülebilir. Geciken siparişler 
 
 #### 3.1.4. Ödeme Formu
 
-![Ödeme formu](ekran-goruntuleri/04-odeme-formu.png)
+![Ödeme formu](ekran-goruntuleri/04-odeme-al-ekrani.png)
 
 Siparişin toplamını, önceden ödenen ve kalan tutarı gösterir. Alınan tutar, ödeme türü (nakit, kredi kartı, havale/EFT) ve açıklama girilir. Kalan borçtan fazla ödeme kabul edilmez.
 
@@ -651,7 +651,7 @@ Tüm liste ekranlarında (Siparişler, Müşteriler, Hizmetler, Personel) ve Rap
 
 Tabloda uygulanan arama, filtre, sıralama, gruplama ve toplamlar çıktıya da aynen yansır.
 
-![PDF çıktısı](ekran-goruntuleri/13-pdf-cikti.png)
+![PDF çıktısı](ekran-goruntuleri/13-cikti.png)
 
 ---
 
