@@ -699,17 +699,13 @@ Kurulum dosyası **Inno Setup 6** ile oluşturulur. Gerekli dosyalar depodaki `k
 
 3. Kurulum klasörünü onaylayın. Program, kullanıcı klasörüne (`%LocalAppData%\Programs\KuruTemizleme`) kurulur; **yönetici izni gerekmez**.
 
-   ![Kurulum klasörü](ekran-goruntuleri/22-kurulum-klasor.png)
-
 4. İsterseniz **Masaüstü kısayolu oluştur** seçeneğini işaretleyin, **İleri** ve **Kur**'a tıklayın.
-
-   ![Ek görevler](ekran-goruntuleri/23-kurulum-gorevler.png)
 
 5. Kurulum bitince **Kuru Temizleme Takip Sistemi'ni çalıştır** seçiliyken **Son**'a tıklayın.
 
-   ![Kurulum tamamlandı](ekran-goruntuleri/24-kurulum-son.png)
-
 6. İlk açılışta veritabanı (`Veri\kurutemizleme.db`) örnek verilerle otomatik oluşturulur. Başka bir kurulum gerekmez.
+
+   ![Kurulumdan sonra ilk açılış](ekran-goruntuleri/01-pano.png)
 
 **Kaldırma:** Windows **Ayarlar → Uygulamalar → Yüklü uygulamalar** listesinden *Kuru Temizleme Takip Sistemi* kaldırılabilir.
 
