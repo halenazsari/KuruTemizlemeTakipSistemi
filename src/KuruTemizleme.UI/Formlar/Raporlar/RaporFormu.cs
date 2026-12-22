@@ -41,7 +41,7 @@ public class RaporFormu : XtraForm
             new LabelControl { Text = "-", Padding = new Padding(0, 4, 0, 0) }, _bitis, listele,
             Dugme("Excel", () => GridYardimcisi.ExcelAktar(AktifGrid, AktifDosyaAdi, this)),
             Dugme("PDF", () => GridYardimcisi.PdfAktar(AktifGrid, AktifDosyaAdi, this)),
-            Dugme("Yazdır", () => AktifGrid.ShowRibbonPrintPreview())
+            Dugme("Yazdır", () => GridYardimcisi.Onizle(AktifGrid))
         });
 
         var hizmetBolme = new SplitContainerControl { Dock = DockStyle.Fill, Horizontal = true };

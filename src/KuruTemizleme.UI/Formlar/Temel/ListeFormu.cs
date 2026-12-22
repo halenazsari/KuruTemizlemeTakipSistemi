@@ -46,7 +46,7 @@ public abstract class ListeFormu<T> : XtraForm where T : BaseEntity
         DugmeEkle("Yenile", "Refresh", Yenile);
         DugmeEkle("Excel", "ExportToXLSX", () => GridYardimcisi.ExcelAktar(Grid, DosyaOneki, this));
         DugmeEkle("PDF", "ExportToPDF", () => GridYardimcisi.PdfAktar(Grid, DosyaOneki, this));
-        DugmeEkle("Yazdır", "Print", () => Grid.ShowRibbonPrintPreview());
+        DugmeEkle("Yazdır", "Print", () => GridYardimcisi.Onizle(Grid));
     }
 
     /// <summary>Dışa aktarılan dosyaların adı (ör. "Musteriler").</summary>

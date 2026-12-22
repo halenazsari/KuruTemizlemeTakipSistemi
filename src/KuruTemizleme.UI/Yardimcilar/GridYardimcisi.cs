@@ -3,6 +3,8 @@ using DevExpress.Utils;
 using DevExpress.XtraGrid;
 using DevExpress.XtraGrid.Columns;
 using DevExpress.XtraGrid.Views.Grid;
+using DevExpress.XtraPrinting;
+using DevExpress.XtraPrintingLinks;
 using KuruTemizleme.Entities;
 
 namespace KuruTemizleme.UI.Yardimcilar;
@@ -100,8 +102,27 @@ public static class GridYardimcisi
         };
         if (dialog.ShowDialog(sahip) != DialogResult.OK)
             return;
-        if (Mesaj.Dene(sahip, () => grid.ExportToPdf(dialog.FileName)))
+        if (Mesaj.Dene(sahip, () => { using var baski = Baski(grid); baski.ExportToPdf(dialog.FileName); }))
             DosyayiAcSor(sahip, dialog.FileName);
+    }
+
+    public static void Onizle(GridControl grid)
+    {
+        var baski = Baski(grid);
+        baski.ShowRibbonPreview(DevExpress.LookAndFeel.UserLookAndFeel.Default);
+    }
+
+    // Dikey sayfada sütunlar kesiliyordu; listeler yatay A4'e basılır.
+    private static PrintableComponentLink Baski(GridControl grid)
+    {
+        var baski = new PrintableComponentLink(new PrintingSystem())
+        {
+            Component = grid,
+            Landscape = true,
+            PaperKind = DevExpress.Drawing.Printing.DXPaperKind.A4
+        };
+        baski.CreateDocument();
+        return baski;
     }
 
     private static void DosyayiAcSor(IWin32Window sahip, string dosya)
