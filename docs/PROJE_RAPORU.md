@@ -697,8 +697,6 @@ Kurulum dosyası **Inno Setup 6** ile oluşturulur. Gerekli dosyalar depodaki `k
 
 2. Dosyayı çalıştırın. Windows "Bilinmeyen yayımcı" uyarısı verirse **Ek bilgi → Yine de çalıştır**'a tıklayın (kurulum dosyası dijital olarak imzalanmamıştır).
 
-   ![Windows uyarısı](ekran-goruntuleri/21-kurulum-uyari.png)
-
 3. Kurulum klasörünü onaylayın. Program, kullanıcı klasörüne (`%LocalAppData%\Programs\KuruTemizleme`) kurulur; **yönetici izni gerekmez**.
 
    ![Kurulum klasörü](ekran-goruntuleri/22-kurulum-klasor.png)
